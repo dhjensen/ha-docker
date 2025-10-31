@@ -13,6 +13,7 @@ services:
     labels:
       - wud.tag.include=^\d+\.\d+\.\d+$$
       - traefik.enable=true
+      - traefik.http.services.homeassistant-homeassistant.Loadbalancer.server.port=8123
     privileged: true
 
 volumes:
