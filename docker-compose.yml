@@ -1,0 +1,19 @@
+name: Home Assistant
+
+services:
+  homeassistant:
+    image: homeassistant/home-assistant:${HA_VERSION}
+    container_name: ha
+    volumes:
+      - ha-config:/config
+      - /etc/localtime:/etc/localtime:ro
+      - /run/dbus:/run/dbus:ro
+    network_mode: host
+    restart: unless-stopped
+    labels:
+      - wud.tag.include=^\d+\.\d+\.\d+$$
+      - traefik.enable=true
+    privileged: true
+
+volumes:
+  ha-config:
