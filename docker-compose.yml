@@ -8,13 +8,20 @@ services:
       - ha-config:/config
       - /etc/localtime:/etc/localtime:ro
       - /run/dbus:/run/dbus:ro
-    network_mode: host
+    ports:
+      - '127.0.0.1:8123:8123'
+    networks:
+      - backend
     restart: unless-stopped
     labels:
       - wud.tag.include=^\d+\.\d+\.\d+$$
       - traefik.enable=true
-      - traefik.http.services.homeassistant-homeassistant.Loadbalancer.servers[0].url=http://0.0.0.0/
     privileged: true
+
+networks:
+  backend:
+    external: true
+    driver: bridge
 
 volumes:
   ha-config:
