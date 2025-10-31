@@ -14,7 +14,6 @@ services:
       - wud.tag.include=^\d+\.\d+\.\d+$$
       - traefik.enable=true
       - traefik.http.services.homeassistant-homeassistant.Loadbalancer.servers[0].url=http://0.0.0.0/
-      - traefik.http.services.homeassistant-homeassistant.Loadbalancer.server.port=8123
     privileged: true
 
 volumes:
